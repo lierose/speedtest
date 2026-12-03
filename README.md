@@ -1,3 +1,18 @@
+# FOS Speedtest
+
+FOS Speedtest is the IFA Systems Group edition of LibreSpeed. The default interface measures download, upload, latency and jitter and links to the connection stability test.
+
+```sh
+docker login registry.ifasystems.io
+docker run --rm -p 8080:8080 registry.ifasystems.io/speedtest:latest
+```
+
+Open `http://localhost:8080` to run the test. The registry also has the `latest-alpine` variant. Both images target Linux AMD64 and ARM64.
+
+GitHub Actions runs the Playwright suite on pull requests to `master`, pushes to `master` and version tags. Publishing uses the `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` Actions secrets. The default branch publishes `latest`, each build gets a commit tag and version tags publish their matching version. Alpine tags end in `-alpine`.
+
+See [Docker configuration](doc_docker.md) for runtime settings and deployment modes.
+
 ![LibreSpeed Logo](https://github.com/librespeed/speedtest/blob/master/.logo/logo3.png?raw=true)
 
 # LibreSpeed
