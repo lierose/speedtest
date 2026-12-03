@@ -1,7 +1,7 @@
 const { test, expect } = require("@playwright/test");
 const { modernStartButton } = require("./helpers/ui");
 
-test.use({ viewport: { width: 390, height: 460 } });
+test.use({ viewport: { width: 390, height: 400 } });
 
 test.describe("Mobile gauge visibility", () => {
   test("keeps the active gauge visible after pressing Start", async ({ page }) => {
