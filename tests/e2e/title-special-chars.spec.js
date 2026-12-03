@@ -8,7 +8,7 @@ const apostropheTagline = "It'd rather be fast!";
 test.describe('TITLE and TAGLINE special characters', () => {
   test('modern page title supports umlauts and quotes', async ({ page }) => {
     await page.goto(`${baseUrls.standaloneNew}/index-modern.html`);
-    await expect(page).toHaveTitle(`${specialTitle} - Free and Open Source Speedtest`);
+    await expect(page).toHaveTitle(specialTitle);
     await expect(page.locator('main > h1')).toHaveText(specialTitle);
     await expect(page.locator('main > p.tagline')).toHaveText(specialTagline);
   });

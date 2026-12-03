@@ -1,17 +1,17 @@
 # Using the docker image
 
-A docker version of LibreSpeed is available here: [GitHub Packages](https://github.com/librespeed/speedtest/pkgs/container/speedtest)
+FOS Speedtest images are available at `registry.ifasystems.io/speedtest`. Sign in with `docker login registry.ifasystems.io` before pulling.
 
 # Alpine Linux variant
 
-An Alpine Linux based docker version of LibreSpeed is also available here: [GitHub Packages](https://github.com/librespeed/speedtest/pkgs/container/speedtest) under all the tags that have the `-alpine` suffix. This variant is significantly smaller but can have slightly different behaviour due to its toolchain being based in [musl](https://en.wikipedia.org/wiki/Musl) libc as mentioned in [here](https://alpinelinux.org/about/).
+An Alpine Linux based docker version of LibreSpeed is also available at the same registry with the `-alpine` tag suffix. This variant is significantly smaller but can have slightly different behaviour due to its toolchain being based in [musl](https://en.wikipedia.org/wiki/Musl) libc as mentioned in [here](https://alpinelinux.org/about/).
 
 ## Quickstart
 
 If you just want to try it, the fastest way is:
 
 ```shell
-docker run -p 80:8080 -d --name speedtest --rm ghcr.io/librespeed/speedtest
+docker run -p 80:8080 -d --name speedtest --rm registry.ifasystems.io/speedtest
 ```
 
 Then go with your browser to port 80 of your server and try it out. If port 80 is already in use, adjust the first number in 80:8080 above.
@@ -32,12 +32,12 @@ version: '3.7'
 services:
   speedtest:
     container_name: speedtest
-    image: ghcr.io/librespeed/speedtest:latest
+    image: registry.ifasystems.io/speedtest:latest
     restart: always
     environment:
       MODE: standalone
-      #TITLE: "LibreSpeed"
-      #TAGLINE: "No Flash, No Java, No Websockets, No Bullsh*t"
+      #TITLE: "FOS Speedtest"
+      #TAGLINE: "Measure the speed and responsiveness of your connection."
       #TELEMETRY: "false"
       #ENABLE_ID_OBFUSCATION: "false"
       #REDACT_IP_ADDRESSES: "false"
@@ -61,9 +61,9 @@ The test can be accessed on port 80.
 
 Here's a list of additional environment variables available in this mode:
 
-* __`TITLE`__: Title of your speed test. Default value: `LibreSpeed`
-* __`TAGLINE`__: Slogan shown below the heading on the modern frontend (`index-modern.html`). Default value: `No Flash, No Java, No Websockets, No Bullsh*t`
-* __`USE_NEW_DESIGN`__: When set to `true`, enables the new modern frontend design. When set to `false` (default), uses the classic design. The design can also be switched using URL parameters (`?design=new` or `?design=old`). Default value: `false`
+* __`TITLE`__: Title of your speed test. Default value: `FOS Speedtest`
+* __`TAGLINE`__: Slogan shown below the heading on the modern frontend (`index-modern.html`). Default value: `Measure the speed and responsiveness of your connection.`
+* __`USE_NEW_DESIGN`__: When set to `true`, enables the new modern frontend design. When set to `false`, uses the classic design. The design can also be switched using URL parameters (`?design=new` or `?design=old`). Default value: `true`
 * __`SERVER_LIST_URL`__: When set, both frontend designs load their server list from this URL instead of the generated or mounted `server-list.json`. This is useful if you want the containerized frontend to consume a remote shared server list.
 * __`TELEMETRY`__: Whether to enable telemetry or not. If enabled, you maybe want your data to be persisted. See below. Default value: `false`
 * __`ENABLE_ID_OBFUSCATION`__: When set to true with telemetry enabled, test IDs are obfuscated, to avoid exposing the database internal sequential IDs. Default value: `false`
@@ -97,7 +97,7 @@ So if you want your data to be persisted over image updates, you have to mount a
 This command starts LibreSpeed in standalone mode, with persisted telemetry, ID obfuscation and a stats password, on port 86:
 
 ```shell
-docker run -e MODE=standalone -e TELEMETRY=true -e ENABLE_ID_OBFUSCATION=true -e PASSWORD="yourPasswordHere" -e WEBPORT=86 -p 86:86 -v $PWD/db-dir/:/database -it ghcr.io/librespeed/speedtest
+docker run -e MODE=standalone -e TELEMETRY=true -e ENABLE_ID_OBFUSCATION=true -e PASSWORD="yourPasswordHere" -e WEBPORT=86 -p 86:86 -v $PWD/db-dir/:/database -it registry.ifasystems.io/speedtest
 ```
 
 ## Multiple Points of Test
@@ -121,7 +121,7 @@ Here's a list of additional environment variables available in this mode:
 This command starts LibreSpeed in backend mode, with the default settings, on port 80:
 
 ```shell
-docker run -e MODE=backend -p 80:8080 -it ghcr.io/librespeed/speedtest
+docker run -e MODE=backend -p 80:8080 -it registry.ifasystems.io/speedtest
 ```
 
 ### Frontend mode
@@ -165,7 +165,7 @@ The list of environment variables available in this mode is the same as [above i
 If you want the Docker frontend to load its server list from another URL instead of `/servers.json`, set `SERVER_LIST_URL`:
 
 ```shell
-docker run -e MODE=frontend -e SERVER_LIST_URL="https://example.com/custom-server-list.json" -p 80:8080 -it ghcr.io/librespeed/speedtest
+docker run -e MODE=frontend -e SERVER_LIST_URL="https://example.com/custom-server-list.json" -p 80:8080 -it registry.ifasystems.io/speedtest
 ```
 
 #### Example Frontend mode
@@ -173,7 +173,7 @@ docker run -e MODE=frontend -e SERVER_LIST_URL="https://example.com/custom-serve
 This command starts LibreSpeed in frontend mode, with a given `servers.json` file, and with telemetry, ID obfuscation, and a stats password and a persistant sqlite database for results:
 
 ```shell
-docker run -e MODE=frontend -e TELEMETRY=true -e ENABLE_ID_OBFUSCATION=true -e PASSWORD="yourPasswordHere" -v $PWD/servers.json:/servers.json -v $PWD/db-dir/:/database -p 80:8080 -it ghcr.io/librespeed/speedtest
+docker run -e MODE=frontend -e TELEMETRY=true -e ENABLE_ID_OBFUSCATION=true -e PASSWORD="yourPasswordHere" -v $PWD/servers.json:/servers.json -v $PWD/db-dir/:/database -p 80:8080 -it registry.ifasystems.io/speedtest
 ```
 
 ### Dual mode

@@ -7,6 +7,8 @@ const expectedAssets = [
   "/settings.json",
   "/server-list.json",
   "/frontend/styling/index.css",
+  "/frontend/styling/fos.css",
+  "/frontend/images/fos-mark.svg",
   "/frontend/javascript/index.js",
   "/frontend/images/logo.svg",
   "/frontend/images/favicon.svg",
@@ -22,7 +24,7 @@ const expectedAssets = [
   "/images/icon-192.png"
 ];
 
-test.describe("Unmodified repository static assets", () => {
+test.describe("Repository static assets", () => {
   test("serves every modern frontend dependency and returns 404 for a missing path", async ({ request }) => {
     for (const path of expectedAssets) {
       const response = await request.get(`${staticRepositoryUrl}${path}`);

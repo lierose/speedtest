@@ -136,9 +136,10 @@ if [[ "$MODE" == "frontend" || "$MODE" == "dual" ||  "$MODE" == "standalone" ]];
     TITLE_ONE_LINE=${TITLE_ONE_LINE//$'\n'/ }
     TITLE_HTML_ESCAPED=$(html_escape "$TITLE_ONE_LINE")
     TITLE_ESCAPED=$(sed_escape "$TITLE_HTML_ESCAPED")
-    sed -i "s/<title>LibreSpeed<\\/title>/<title>$TITLE_ESCAPED<\\/title>/g; s/<h1>LibreSpeed<\\/h1>/<h1>$TITLE_ESCAPED<\\/h1>/g" /var/www/html/index-classic.html
-    sed -i "s/<title>LibreSpeed<\\/title>/<title>$TITLE_ESCAPED<\\/title>/g" /var/www/html/index.html
-    sed -i "s/<title>LibreSpeed - Free and Open Source Speedtest<\\/title>/<title>$TITLE_ESCAPED - Free and Open Source Speedtest<\\/title>/g; s/<h1>Free and Open Source Speedtest\\.<\\/h1>/<h1>$TITLE_ESCAPED<\\/h1>/g" /var/www/html/index-modern.html
+    sed -i "s/<title>LibreSpeed<\/title>/<title>$TITLE_ESCAPED<\/title>/g; s/<h1>LibreSpeed<\/h1>/<h1>$TITLE_ESCAPED<\/h1>/g" /var/www/html/index-classic.html
+    sed -i "s/<title>FOS Speedtest<\/title>/<title>$TITLE_ESCAPED<\/title>/g" /var/www/html/index.html /var/www/html/index-modern.html
+    sed -i "s/<h1 id=\"test-title\">FOS Speedtest<\/h1>/<h1 id=\"test-title\">$TITLE_ESCAPED<\/h1>/g" /var/www/html/index-modern.html
+    sed -i "s/FOS Speedtest - Stability Test/$TITLE_ESCAPED - Stability Test/g" /var/www/html/stability.html
   fi
 
   # Replace modern page tagline if TAGLINE is set
@@ -147,7 +148,7 @@ if [[ "$MODE" == "frontend" || "$MODE" == "dual" ||  "$MODE" == "standalone" ]];
     TAGLINE_ONE_LINE=${TAGLINE_ONE_LINE//$'\n'/ }
     TAGLINE_HTML_ESCAPED=$(html_escape "$TAGLINE_ONE_LINE")
     TAGLINE_ESCAPED=$(sed_escape "$TAGLINE_HTML_ESCAPED")
-    sed -i "s/<p class=\"tagline\">No Flash, No Java, No Websockets, No Bullsh\\*t<\\/p>/<p class=\"tagline\">$TAGLINE_ESCAPED<\\/p>/g" /var/www/html/index-modern.html
+    sed -i "s/<p class=\"tagline\">[^<]*<\/p>/<p class=\"tagline\">$TAGLINE_ESCAPED<\/p>/" /var/www/html/index-modern.html
   fi
 
   # Support legacy EMAIL env var as fallback for GDPR_EMAIL
@@ -170,8 +171,8 @@ if [[ "$MODE" == "frontend" || "$MODE" == "dual" ||  "$MODE" == "standalone" ]];
   fi
 fi
 # Configure design preference via config.json
-if [ "$MODE" != "backend" ] && [ "$USE_NEW_DESIGN" == "true" ]; then
-  sed -i 's/"useNewDesign": false/"useNewDesign": true/' /var/www/html/config.json
+if [ "$MODE" != "backend" ] && [ "$USE_NEW_DESIGN" != "true" ]; then
+  sed -i 's/"useNewDesign": true/"useNewDesign": false/' /var/www/html/config.json
 fi
 
 # Apply Telemetry settings when running in standalone or frontend mode and telemetry is enabled

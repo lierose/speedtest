@@ -5,11 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
   <meta name="description"
-    content="Free and Open Source Speedtest. Run it right now in your browser, or self-host on a PHP, Golang, Rust or Node server. License: LGPL." />
-  <link rel="shortcut icon" href="frontend/images/favicon.svg" />
+    content="Measure your download speed, upload speed, latency and jitter with FOS Speedtest." />
+  <link rel="shortcut icon" href="frontend/images/fos-mark.svg" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="images/icon-192.png" />
-  <meta name="theme-color" content="#000000" />
+  <meta name="theme-color" content="#14161a" />
   <script type="text/javascript" src="speedtest.js"></script>
   <script type="text/javascript">
     // Set this to a different URL to load the server list from another location.
@@ -17,68 +16,79 @@
   </script>
   <script type="text/javascript" src="frontend/javascript/index.js"></script>
   <link rel="stylesheet" type="text/css" href="frontend/styling/index.css" />
-  <title>LibreSpeed - Free and Open Source Speedtest</title>
+  <link rel="stylesheet" href="frontend/styling/fos.css" />
+  <title>FOS Speedtest</title>
 </head>
 
 <body>
   <header>
-    <img src="frontend/images/logo.svg" alt="LibreSpeed" />
+    <a class="brand" href="./" aria-label="FOS Speedtest home">
+      <span class="brand-mark"><img src="frontend/images/fos-mark.svg" alt="" width="18" height="22" /></span>
+      <span>FOS <span class="brand-product">Speedtest</span></span>
+    </a>
+    <nav aria-label="Test tools">
+      <a href="stability.html">Stability test <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <main>
-    <h1>Free and Open Source Speedtest.</h1>
-    <p class="tagline">No Flash, No Java, No Websockets, No Bullsh*t</p>
+    <h1 id="test-title">FOS Speedtest</h1>
+    <p class="tagline">Measure the speed and responsiveness of your connection.</p>
 
-    <div class="server-selector">
-      <div class="chosen">
-        <div class="chevron">
-          <img src="frontend/images/chevron.svg" alt="select..." />
+    <section class="test-panel" aria-labelledby="test-title">
+
+      <div class="server-selector">
+        <div class="chosen">
+          <div class="chevron">
+            <img src="frontend/images/chevron.svg" alt="select..." />
+          </div>
+          <p>Test server</p>
+          <h2 id="selected-server">Finding a server…</h2>
         </div>
-        <p>current server</p>
-        <h2 id="selected-server">searching nearest server...</h2>
-      </div>
-      <ul class="servers"></ul>
-      <p class="sponsor" id="sponsor">&nbsp;</p>
-    </div>
-
-    <p id="privacy-warning" class="hidden">
-      by clicking the start button you agree to our privacy policy<br />
-      <a href="#" id="choose-privacy">or choose your privacy options</a>
-    </p>
-    <button class="disabled" id="start-button"></button>
-
-    <div class="gauge-layout">
-      <div class="ping hidden">
-        <span class="label">Ping</span>:&nbsp;
-        <span class="value" id="ping">00</span>ms
+        <ul class="servers"></ul>
+        <p class="sponsor" id="sponsor">&nbsp;</p>
       </div>
 
-      <div class="gauge download" id="download-gauge">
-        <div class="progress"></div>
-        <div class="speed"></div>
-        <h1><span id="download-speed">00</span> Mbps</h1>
-        <h2>Download</h2>
+      <p id="privacy-warning" class="hidden">
+        by clicking the start button you agree to our privacy policy<br />
+        <a href="#" id="choose-privacy">or choose your privacy options</a>
+      </p>
+      <button class="disabled" id="start-button"></button>
+
+      <div class="gauge-layout">
+        <div class="ping hidden">
+          <span class="label">Ping</span>:&nbsp;
+          <span class="value" id="ping">00</span>ms
+        </div>
+
+        <div class="gauge download" id="download-gauge">
+          <div class="progress"></div>
+          <div class="speed"></div>
+          <h1><span id="download-speed">00</span> Mbps</h1>
+          <h2>Download</h2>
+        </div>
+
+        <div class="gauge upload" id="upload-gauge">
+          <div class="progress"></div>
+          <div class="speed"></div>
+          <h1><span id="upload-speed">00</span> Mbps</h1>
+          <h2>Upload</h2>
+        </div>
+
+        <div class="jitter hidden">
+          <span class="label">Jitter</span>:&nbsp;
+          <span class="value" id="jitter">00</span>ms
+        </div>
       </div>
 
-      <div class="gauge upload" id="upload-gauge">
-        <div class="progress"></div>
-        <div class="speed"></div>
-        <h1><span id="upload-speed">00</span> Mbps</h1>
-        <h2>Upload</h2>
-      </div>
-
-      <div class="jitter hidden">
-        <span class="label">Jitter</span>:&nbsp;
-        <span class="value" id="jitter">00</span>ms
-      </div>
-    </div>
-
-    <button class="small inverted hidden" id="share-results">
-      Share results
-    </button>
+      <button class="small inverted hidden" id="share-results">
+        Share results
+      </button>
+    </section>
   </main>
   <footer>
     <p class="source">
-      <a href="stability.html">stability test</a> | <a href="https://github.com/librespeed/speedtest">source code</a>
+      <span>IFA Systems Group</span>
+      <a href="https://github.com/lierose/speedtest">Built on LibreSpeed <span aria-hidden="true">↗</span></a>
     </p>
   </footer>
 
@@ -86,7 +96,7 @@
     <div class="close-dialog">
       <img src="frontend/images/close-button.svg" alt="Close" />
     </div>
-    <img id="results" src="" alt="Test results in graphical form" />
+    <img id="results" alt="Test results in graphical form" />
     <button id="copy-link">Copy link</button>
   </dialog>
 

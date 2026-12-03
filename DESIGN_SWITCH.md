@@ -4,7 +4,7 @@ LibreSpeed now supports switching between the classic design and the new modern 
 
 ## Default Behavior
 
-By default, LibreSpeed uses the **classic design** (located in `index-classic.html`).
+FOS Speedtest uses the **branded modern design** (`index-modern.html`) by default. Set `USE_NEW_DESIGN=false` in Docker or set `useNewDesign` to `false` in a static deployment to default to the classic design.
 
 ## Architecture
 

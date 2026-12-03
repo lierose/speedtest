@@ -37,26 +37,26 @@ COPY images/ /speedtest/images/
 COPY docker/entrypoint.sh /
 
 # Prepare default environment variables
-ENV TITLE=LibreSpeed
-ENV TAGLINE="No Flash, No Java, No Websockets, No Bullsh*t"
+ENV TITLE="FOS Speedtest"
+ENV TAGLINE="Measure the speed and responsiveness of your connection."
 ENV MODE=standalone
 ENV PASSWORD=password
 ENV TELEMETRY=false
 ENV ENABLE_ID_OBFUSCATION=false
 ENV REDACT_IP_ADDRESSES=false
 ENV WEBPORT=8080
-ENV USE_NEW_DESIGN=false
+ENV USE_NEW_DESIGN=true
 
 # https://httpd.apache.org/docs/2.4/stopping.html#gracefulstop
 STOPSIGNAL SIGWINCH
 
 # Add labels for better metadata
-LABEL org.opencontainers.image.title="LibreSpeed"
+LABEL org.opencontainers.image.title="FOS Speedtest"
 LABEL org.opencontainers.image.description="A Free and Open Source speed test that you can host on your server(s)"
-LABEL org.opencontainers.image.vendor="LibreSpeed"
-LABEL org.opencontainers.image.url="https://github.com/librespeed/speedtest"
-LABEL org.opencontainers.image.source="https://github.com/librespeed/speedtest"
-LABEL org.opencontainers.image.documentation="https://github.com/librespeed/speedtest/blob/master/doc_docker.md"
+LABEL org.opencontainers.image.vendor="IFA Systems Group"
+LABEL org.opencontainers.image.url="https://github.com/lierose/speedtest"
+LABEL org.opencontainers.image.source="https://github.com/lierose/speedtest"
+LABEL org.opencontainers.image.documentation="https://github.com/lierose/speedtest/blob/master/doc_docker.md"
 LABEL org.opencontainers.image.licenses="LGPL-3.0-or-later"
 
 # Add health check

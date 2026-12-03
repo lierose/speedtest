@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 const { baseUrls } = require('./helpers/env');
 const { modernStartButton, classicStartButton } = require('./helpers/ui');
 
-const defaultTagline = 'No Flash, No Java, No Websockets, No Bullsh*t';
+const defaultTagline = 'Measure the speed and responsiveness of your connection.';
 const frontendRemoteServerListUrl = 'http://127.0.0.1:18184/tests/e2e/fixtures/servers-frontend-remote.json';
 
 test.describe('Runtime mode smoke coverage', () => {
@@ -29,7 +29,9 @@ test.describe('Runtime mode smoke coverage', () => {
     expect(settings.ok()).toBeTruthy();
     await expect(settings.json()).resolves.toMatchObject({ telemetry_level: 'off', time_dl_max: 12 });
 
-    await page.goto(`${baseUrls.standaloneAlpine}/index-modern.html`);
+    await page.goto(`${baseUrls.standaloneAlpine}/`);
+    await expect(page).toHaveURL(/index-modern\.html/);
+    await expect(page).toHaveTitle('FOS Speedtest');
     await expect(modernStartButton(page)).toBeVisible();
   });
 
@@ -50,7 +52,7 @@ test.describe('Runtime mode smoke coverage', () => {
 
     await page.goto(`${baseUrls.frontend}/index-modern.html`);
     await expect(modernStartButton(page)).toBeVisible();
-    await expect(page.locator('#selected-server')).not.toHaveText(/searching nearest server/i);
+    await expect(page.locator('#selected-server')).not.toHaveText(/finding a server/i);
   });
 
   test('frontend starts with SERVER_LIST_URL without requiring /servers.json', async ({ page, request }) => {
@@ -70,7 +72,7 @@ test.describe('Runtime mode smoke coverage', () => {
     await expect(page.locator('#selected-server')).toContainText('Remote frontend backend', { timeout: 10_000 });
   });
 
-  test('default entrypoint loads the classic frontend with SERVER_LIST_URL', async ({ page }) => {
+  test('classic mode loads from the entrypoint with SERVER_LIST_URL', async ({ page }) => {
     const pageErrors = [];
     page.on('pageerror', (error) => pageErrors.push(error.message));
 
