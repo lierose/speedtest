@@ -9,7 +9,7 @@ docker run --rm -p 8080:8080 registry.ifasystems.io/speedtest:latest
 
 Open `http://localhost:8080` to run the test. The registry also has the `latest-alpine` variant. Both images target Linux AMD64 and ARM64.
 
-GitHub Actions runs the Playwright suite on pull requests to `master`, pushes to `master` and version tags. Publishing uses the `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` Actions secrets. The default branch publishes `latest`, each build gets a commit tag and version tags publish their matching version. Alpine tags end in `-alpine`.
+GitHub Actions runs the Playwright suite on pull requests to `master` and before publishing version tags. Publishing uses the `REGISTRY_USERNAME` and `REGISTRY_PASSWORD` Actions secrets. Each release produces a GitHub release, a commit tag and a version tag. Stable version tags also publish `latest`. Alpine tags end in `-alpine`.
 
 See [Docker configuration](doc_docker.md) for runtime settings and deployment modes.
 
